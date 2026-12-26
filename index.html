@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .active{
+            background-color: black;
+            color: white;
+        }
+    </style>
+</head>
+<body id="body">
+    <button id="themeBtn">Change Theme</button>
+    <h1>Heading</h1>
+    <p>
+        Lorem ipsum dolor sit amet consectetur adipisicing elit. Nostrum, itaque? Deserunt incidunt, magnam maiores, tempore non saepe ratione quibusdam consectetur molestias iure velit ipsam minus maxime et! Dolor, architecto fugit!
+    </p>
+<p id="heading">Hello World</p>
+
+<button id="btn">Hide</button>
+<button id="sbtn">Show</button><br><br>
+
+<form action="">
+    <input id="username" type="text" placeholder="Enter Your name">
+    <button id="formBtn" type="submit">Save</button>
+</form>
+
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/4.1.0/jquery.min.js" integrity="sha512-LAwtVcZXPhBWVFQr9JK27ozsjKIZWJ6Y811gxInOV82L55pvK12upCcTye8dhlVJ5iIllnd4LO0zq9Ue80vxbQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script>
+    $("#heading").hide();
+    $("#heading").show();
+    $("#heading").text("The text is change now!");
+    $("#heading").html("<h1>The text is change now!</h1> <p>This is <b>paragraph </b></p>");
+    $("#heading").css("color","blue");
+    $("#heading").css({
+        "background-color":"pink",
+        "padding": "20px",
+        "border-radius": "20px",
+    });
+
+    $("#btn").click(function(){
+        $("#heading").hide();
+        $("#btn").hide();
+    });
+     $("#sbtn").click(function(){
+        $("#heading").show();
+        $("#btn").show();
+    });
+
+    $("#body").addClass("active");
+    $("#body").removeClass("active");
+
+    $("#themeBtn").click(function(){
+        $("#body").toggleClass("active");
+    });
+
+    $("#formBtn").click(function(e){
+        e.preventDefault();
+       let user = $("#username").val();
+       console.log("Username : " + user)
+    })
+
+
+</script>
+</body>
+</html>
